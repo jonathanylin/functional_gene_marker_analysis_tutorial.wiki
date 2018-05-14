@@ -27,7 +27,7 @@ The data that I am using for this is a set of ureC gene sequences from the termi
 ## Obtaining reference sequences 
 To build a database, you need a large body of sequences with known taxonomy. If you already have a nicely curated database, you can just use this. Most functional genes do not have well-curated databases, and so you will have to download sequences from a public repository like NCBI.
 
-The **Fungene repository** (http://fungene.cme.msu.edu/) is a great place to start. If your gene of interest is on this site, you can download all of the sequences on this site to use as a starting set. Seed sequences for the ureC gene were recently added, and so I downloaded all of these sequences in March 2018. I also manually searched through NCBI to download ureC sequences from relevant bacterial genomes from the termite gut, and added these (~15) to the set. The final set has 25,337 sequences. It looks like this:
+The **Fungene repository** (http://fungene.cme.msu.edu/) is a great place to start. If your gene of interest is on this site, you can download all of the sequences from there to use as a starting set. Seed sequences for the ureC gene were recently added, and so I downloaded all of these sequences in March 2018. I also manually searched through NCBI to download ureC sequences from relevant bacterial genomes from the termite gut, and added these (~15) to the set. The final set has 25,337 sequences. It looks like this:
 
 ```
 >OJW22193  coded_by=63554..65272,organism=Planctomycetales bacterium 71-10,definition=urease subunit alpha
