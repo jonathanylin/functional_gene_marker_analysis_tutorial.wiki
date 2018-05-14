@@ -103,9 +103,9 @@ ODT21216
 ```
 
 
-Now that I have just the accession numbers for each sequence, I need to somehow extract and format taxonomic information for each sequence. There are many ways to do this, but I am going to do all of the next steps using R in Rstudio. The biggest reason for this is because I want to take advantage of a neat R package called **Taxize** (https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3901538/) to extract and add taxonomic information. I am also the most comfortable with using R right now, and I like that you can easily view data frames in Rstudio.
+Now that I have just the accession numbers for each sequence, I need to extract, format, and taxonomic information for each sequence. There are many ways to do this, but I am going to do all of the next steps using R in Rstudio. The biggest reason for this is because I want to take advantage of a neat R package called **Taxize** (https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3901538/) to extract and add taxonomic information. I am also the more comfortable with using R right now, and I like that you can easily view data frames in Rstudio.
 
-I am going to open Rstudio and do the following. **_**Be sure to install taxize from the CRAN repository first**_**:
+I am going to open Rstudio and do the following. _Be sure to install taxize from the CRAN repository first_:
 
 ```
 library(taxize)
@@ -115,8 +115,65 @@ setwd("/home/rodrigues-lab/Desktop/Termite_Urec_Project/Urec_taxonomy")
 a_num <- read.table("Urec_accession_numbers.txt")
 ```
 
+I loaded the packages, set the working directory, and read my accession numbers file as a dataframe called "a_num". This dataframe is pretty empty right now - just one column and with 25,337 rows (1 for each sequence). I will add the following columns to the dataframe:
 
+```
+a_num$entrez_ID <- NA
+a_num$kingdom <- NA
+a_num$phylum <- NA
+a_num$class <- NA
+a_num$order <- NA
+a_num$family <- NA
+a_num$genus <- NA
+a_num$species <- NA
 
+head(a_num)
+        V1 entrez_ID kingdom phylum class order family genus species
+1 OJW22193        NA      NA     NA    NA    NA     NA    NA      NA
+2 AHW62873        NA      NA     NA    NA    NA     NA    NA      NA
+3 CCE11097        NA      NA     NA    NA    NA     NA    NA      NA
+4 AQT38841        NA      NA     NA    NA    NA     NA    NA      NA
+5 ODT21216        NA      NA     NA    NA    NA     NA    NA      NA
+6 KRA46111        NA      NA     NA    NA    NA     NA    NA      NA
+```
 
+This dataframe with empty colums is where I will begin filling in with taxonomic information for each sample. Taxize has a lot of cool functions, including the **genbank2uid() function that retrieves the NCBI taxon ID ("entrez_ID") for given an accession number**. There is a lot of metadata associated with each taxon ID online, including the taxonomic ranks for each sequence. I first start by using this loop to find and add the taxon ID for each sample below:
+
+```
+for (i in a_num$V1) {
+  try(entrezID <- genbank2uid(id = i))
+  a_num$entrez_ID[which(a_num$V1 == i)] = entrezID[1][1][[1]]
+  }
+```
+
+A potential bottleneck is that this step takes a very long time. It took ~ 3 hours to iterate through 25,000 sequences, due to the fact that it takes a while to individually retrieve each NCBI taxon ID. However, it did work nicely:
+
+```
+head(a_num)
+        V1 entrez_ID kingdom phylum class order family genus species
+1 OJW22193   1895807      NA     NA    NA    NA     NA    NA      NA
+2 AHW62873   1404245      NA     NA    NA    NA     NA    NA      NA
+3 CCE11097    551947      NA     NA    NA    NA     NA    NA      NA
+4 AQT38841      1931      NA     NA    NA    NA     NA    NA      NA
+5 ODT21216   1660103      NA     NA    NA    NA     NA    NA      NA
+6 KRA46111   1736573      NA     NA    NA    NA     NA    NA      NA
+```
+
+Next, I will use the **classification() command in Taxize to retrieve taxonomic information**. The basic premise is that I can save each classification as an object and add the taxa ranks to each column in the dataframe. I run this loop:
+
+```
+for (i in a_num$entrez_ID) {
+  taxa <- classification(i, db = "ncbi")
+  split <- str_split_fixed(taxa[[i]]$name[which(taxa[[i]]$rank == "species")], " ", n = 2)
+  a_num$kingdom[which(a_num$entrez_ID == i)] = paste("k__", taxa[[i]]$name[which(taxa[[i]]$rank == "superkingdom")], sep = "")
+  a_num$phylum[which(a_num$entrez_ID == i)] = paste("p__", taxa[[i]]$name[which(taxa[[i]]$rank == "phylum")], sep = "")
+  a_num$class[which(a_num$entrez_ID == i)] = paste("c__", taxa[[i]]$name[which(taxa[[i]]$rank == "class")], sep = "")
+  a_num$order[which(a_num$entrez_ID == i)] = paste("o__", taxa[[i]]$name[which(taxa[[i]]$rank == "order")], sep = "")
+  a_num$family[which(a_num$entrez_ID == i)] = paste("f__", taxa[[i]]$name[which(taxa[[i]]$rank == "family")], sep = "")
+  a_num$genus[which(a_num$entrez_ID == i)] = paste("g__", taxa[[i]]$name[which(taxa[[i]]$rank == "genus")], sep = "")
+  a_num$species[which(a_num$entrez_ID == i)] = paste("s__", split[,2], sep = "")
+  }
+
+```
 
 
