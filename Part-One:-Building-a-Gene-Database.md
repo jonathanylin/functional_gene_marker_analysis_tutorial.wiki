@@ -146,7 +146,7 @@ for (i in a_num$V1) {
   }
 ```
 
-A potential bottleneck is that this step takes a very long time. **It took ~ 3 hours to iterate through 25,000 sequences, due to the fact that it takes a 1-5 seconds to individually retrieve each NCBI taxon ID**. _So, there may be avenues to try to make this process more efficient in the future_. However, it did work nicely:
+A potential bottleneck is that this step takes a very long time. **It took ~ 3 hours to iterate through 25,000 sequences, due to the fact that it takes a 1-5 seconds to individually retrieve each NCBI taxon ID**. _So, there may be ways to make this process more efficient in the future_. However, it did work nicely:
 
 ```
 head(a_num)
