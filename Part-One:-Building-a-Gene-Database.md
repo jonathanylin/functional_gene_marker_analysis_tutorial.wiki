@@ -25,9 +25,9 @@ There are several programs that seem pretty similar to GraftM, including <a href
 The data that I am using for this is a set of ureC gene sequences from the termite gut. UreC encodes the structural subunit of urease, an enzyme that converts urea into ammonia, a highly-usable form of nitrogen (N). Urea is secreted as waste N in the termite gut, and so the bacteria that can potentially recycle this waste product into usable ammonia for re-absorption may be very important for termite nutrition. So, I performed amplicon gene sequencing of the ureC gene in wild and laboratory-reared populations of termites.
 
 ## Obtaining reference sequences 
-To build a database, you need a large body of sequences with known taxonomy. If you already have a nicely curated database, you can just use this. Most functional genes do not have well-curated databases, and so you will have to download sequences from a public repository like NCBI.
+To build a database, you need a large body of sequences with known taxonomy. If you already have a nicely curated database, thats great. Most functional genes do not have well-curated databases, and so you will have to download sequences from a public repository like NCBI.
 
-The **Fungene repository** (http://fungene.cme.msu.edu/) is a great place to start. If your gene of interest is on this site, you can download all of the sequences from there to use as a starting set. Seed sequences for the ureC gene were recently added, and so I downloaded all of these sequences in March 2018. I also manually searched through NCBI to download ureC sequences from relevant bacterial genomes from the termite gut, and added these (~15) to the set. The final set has 25,337 sequences. It looks like this:
+The **Fungene repository** (http://fungene.cme.msu.edu/) is a great place to start. If your gene of interest is on this site, you can download the sequences from there to use as a starting set. Seed sequences for the ureC gene were recently added, and so I downloaded all of these sequences in March 2018. I also manually searched through NCBI to download ureC sequences from relevant bacterial genomes from the termite gut, and added these (~15) to the set. The final set has 25,337 sequences. It looks like this:
 
 ```
 >OJW22193  coded_by=63554..65272,organism=Planctomycetales bacterium 71-10,definition=urease subunit alpha
