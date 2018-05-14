@@ -44,7 +44,7 @@ mtqisrqqyadlygpttgdkirlgntnlyvqieqdlravygdelqygggktlrdgmgsenqltqeagcldlvitnvtvle
 ## Extract and format taxonomic information
 Ok, now that I have all of my reference sequences compiled together, I need to extract taxonomic information for each sequence and format it. GraftM has two specific files needed to build a reference database (see here: https://github.com/geronimp/graftM/tree/master/example_data/create).
 
-You need a taxonomy table in the Greengenes format (these examples were taken from the GraftM github page):
+You need a taxonomy table in the Greengenes format (_these examples were taken from the GraftM github page_):
 ```
 1128285	k__Archaea; p__Euryarchaeota; c__Methanomicrobia; o__Methanosarcinales; f__Methanosarcinaceae; g__Methanosarcina; s__
 2107103	k__Bacteria; p__Proteobacteria; c__Alphaproteobacteria; o__Rickettsiales; f__mitochondria; g__Pavlova; s__lutheri
@@ -66,9 +66,9 @@ AGAGTTTGATCATGGCTCAGGATGAACGTTGGTAGTATGCCTAACACATGCAAGTCGAGCGGAAAGTAGTAGCAATATTA
 TTAATACATGCGAGTTGAACGTGAATTTTTTAATTAAAATGAAAGTAGCGTACTGGTGAGTAACACGTGAGAATCTACCTTTCAAATCAACATAAAATGTTGAATAAAAGCTTCTAAAGCTATAAAGATATGTTTTCGTTGAAAGATGAGCTTGCGCAAGATTAGGTAGTTGGTAAGGTAACGGCTTACCAAGCCAAAGATCTTTAGCTGGTTTGAGAAAATGATCAGCCACATTGGAACTGAAACACAGTCCAAACGTAATATAACGGCAGCAGTAGGGAATTTTGAACACTGAGCGAAAGCTTGATTCAGCCAAGTATCGTGGATGAAGAAGGCTGTCTTTTGGTCGTAAAATCCATTTATATAGTCACATGAAATGTGTCTTTTATTTCGATAAAAGGAAAGATTATGACTTTCTATTGAAAAGTCCCGGCTAATCTCGTGCCAGCAGCCGCGGTAATACGAGAGGGGCAAACGATGTTTAGCATGATTGGGCGTAAAGAGCTTGTAGATGGTTTCTTTTAATTTTATATAAAAGCTCTAAGCTTAACTTTGATTATATATAAAGGAAAGATAACTTGAGTTATGGAAAGGAAAGTAGAATTCTTGGAGGAGAGGTAGAATTTGGTGATATCAAGAGGAATTCCAAAAGCGAAGGCAGCTTTCTTGCCATATACTGACATTGAAGGGCGAAAGCGTGGGTAGCGACAGGGATTAGATACCCCATTAGTCCACGCCGTCAACGATGACCTTTATTTATTGGTTTCTCTTAAAATAAATAAATTATTTTTTAGTTTGATCAGTGAAACAGTTAACGCGTTAAAAGGTCCGCCTGAGGAGTACGATCGCAAGATTAAAACTCAAAAGAATAGACGGGAGCGTTCACAAGTGGTGGAGCATGAAGTTTAATGCGATACAACACGCAAAACCTTACCATTTTTTGATATTTTACTTATCAGTTATTTCTCATGAAATAATGTTTTTTACTAAAGTAAAAATTTGTTTGTATAACAGGCGTTGCATGGCTGTCGTAAGTTCGTACTGTGAAGTGTTGGATTAATTTCCTTAACGAACGTAACCCCTTGGTTTTGTTAAAACTAAAATCTACCGCTAGTCATAAACTAGAGGAAGGGAGGGATCACGTCAAGTCCTCATGACCCTTATAAAATGGGCTACGCTTTTCGTGCTACAATGATAAATACAATAAGAAGCAATAACGAAAGTTGGAGCAAATCTATAAAATTTATCTCAGTTCAGATTGTTCTCTGCAATTCGAGAACATGAAGATGGAATCACTAGTAATCGTAGATCAGCATGCTACGGTGAATATGTAATTACGCTCTGTACTCACAGCCCGTCACACAATGGAAGTAAAATGTATCGGAAATTTGTCAAATATTGTTAGATTTTCTTTTTTAAATTTATTGAATAAATTATTTTAATTAATATCTTTCAACTAAATGGGAACTGATGATATGTTTCATGACTGTTGTGAAGTCGTAACAAGGTAGCGCTAGCGGAAGCTGGTGCTGGAT
 ```
 
-This information is already available in our compiled reference sequences file. I just need to manipulate it a little bit.
+Some of this information is already available in our compiled reference sequences file. I just need to manipulate it a little bit.
 
-The first thing I can do is to make the required OTU table by extracting the relevant information from our reference sequences file. Notice that each line of the reference sequence file beginning with ">" starts with **the accession number followed by a space**. I can use this to sort out the accession number from the remaining 'junk' for the first line:
+The first thing I can do is to make the required OTU table by extracting the relevant information from our reference sequences file. Notice that each line of the reference sequence file beginning with ">" starts with **the accession number followed by a space**. I can use this to sort out the accession number from the remaining 'junk' in the first line:
 
 I called my reference sequences file "Urec_reference_sequences_combined.fasta" and ran the following on the command line:
 ```
@@ -146,7 +146,7 @@ for (i in a_num$V1) {
   }
 ```
 
-A potential bottleneck is that this step takes a very long time. It took ~ 3 hours to iterate through 25,000 sequences, due to the fact that it takes a while to individually retrieve each NCBI taxon ID. However, it did work nicely:
+A potential bottleneck is that this step takes a very long time. **It took ~ 3 hours to iterate through 25,000 sequences, due to the fact that it takes a 1-5 seconds to individually retrieve each NCBI taxon ID**. _So, there may be avenues to try to make this process more efficient in the future_. However, it did work nicely:
 
 ```
 head(a_num)
