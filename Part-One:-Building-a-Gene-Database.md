@@ -74,7 +74,7 @@ I called my reference sequences file "Urec_reference_sequences_combined.fasta" a
 ```
 grep -A 1 ">" Urec_reference_sequences_combined.fasta | cut -d " " -f 1 | sed '/^--$/d' > Urec_sequences_FINAL.fa
 ``` 
-This searches for strings starting with ">" and removes everything else in the first line following a space (" "). The "-A 1" also saves the first line following the ">" which conveniently is the amino acid sequence we need for each sample. The result ("Urec_sequences_FINAL.fa") looks like this:
+This searches for strings starting with ">" and removes everything else from the first line following a space (" "). The "-A 1" also saves the first line following the ">" which conveniently is the amino acid sequence we need for each sample. The result ("Urec_sequences_FINAL.fa") looks like this:
 
 ```
 >OJW22193
@@ -85,6 +85,37 @@ mstidrsryteiygpttgdtvtladtcltvriehdyladaygdesvygggkavrdgmaqdptataasgaldtvitgvivl
 matisrqeyvglfgpttgdrirlgdtglfveierdlrggygdeivfgggksmregmgmdnqvtraggapdlvitnvtvidavlgvvkadvgikdgricaigksgnpqtmdrvtpglelglatdaisgshliltaagidthihfispqqaeaalsngtttligggtgpsdgsnattvtsgpgnismmlrafenwplnvgilgkghghgkaalveqieagavgvkchedwgttpavlrsaltvadetdtqvcihtdtlnesgfiddsiaafegrtvhsfhtegsggghapdiikiaglpnvlpsstnptlpyginsqaelydmimvchhlspdipsdvaftesriraetiaaenvlqdlgvismfssdsqamgrigecwlrciqtadamktghgklpedvpgndnfrvlryvakitinpaiahgiadvlgsvevgkiadlvlwepaffgakpkivikngfiswavmgdpnaslptpqptyyrpmfgaygdalaancitfvsgsahaagvkerlglrrqvmpvrnvrkigkhdmvrntgtpkievspetfavtvdgkhatvpplttvslnqkyffs
 
 ```
+
+Next, to get the taxonomic information, I need to start from a blank slate. So I will extract just the accession numbers from the reference sequences file and remove the ">" signs:
+
+```
+grep ">" Urec_reference_sequences_combined.fasta | cut -d " " -f 1 | tr -d ">" > Urec_accession_numbers.txt
+```
+
+The resulting accession numbers file ("Urec_accession_numbers.txt") looks like this:
+
+```
+OJW22193
+AHW62873
+CCE11097
+AQT38841
+ODT21216
+```
+
+
+Now that I have just the accession numbers for each sequence, I need to somehow extract and format taxonomic information for each sequence. There are many ways to do this, but I am going to do all of the next steps using R in Rstudio. The biggest reason for this is because I want to take advantage of a neat R package called **Taxize** (https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3901538/) to extract and add taxonomic information. I am also the most comfortable with using R right now, and I like that you can easily view data frames in Rstudio.
+
+I am going to open Rstudio and do the following. **_**Be sure to install taxize from the CRAN repository first**_**:
+
+```
+library(taxize)
+library(stringr)
+
+setwd("/home/rodrigues-lab/Desktop/Termite_Urec_Project/Urec_taxonomy")
+a_num <- read.table("Urec_accession_numbers.txt")
+```
+
+
 
 
 
