@@ -173,7 +173,6 @@ for (i in a_num$entrez_ID) {
   a_num$genus[which(a_num$entrez_ID == i)] = paste("g__", taxa[[i]]$name[which(taxa[[i]]$rank == "genus")], sep = "")
   a_num$species[which(a_num$entrez_ID == i)] = paste("s__", split[,2], sep = "")
   }
-
 ```
 
 
