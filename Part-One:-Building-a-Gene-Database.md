@@ -74,9 +74,10 @@ I called my reference sequences file "Urec_reference_sequences_combined.fasta" a
 ```
 grep -A 1 ">" Urec_reference_sequences_combined.fasta | cut -d " " -f 1 | sed '/^--$/d' > Urec_sequences_FINAL.fa
 ``` 
-This searches for strings starting with ">" and removes everything else in the first line following a space (" "). It also saves the first line following the ">" which conveniently is the amino acid sequence we need for each sample. The result ("Urec_sequences_FINAL.fa") looks like this:
+This searches for strings starting with ">" and removes everything else in the first line following a space (" "). The "-A 1" also saves the first line following the ">" which conveniently is the amino acid sequence we need for each sample. The result ("Urec_sequences_FINAL.fa") looks like this:
 
-``>OJW22193
+```
+>OJW22193
 mskisrkqyadlfgptvgdkvrlgdtdlyveierdlrvygdelvcgggktlrdgmgsdnnltqeagcldlvitnvtildpllgvlkadvgirngrivgvgkagnpstmdgvtpglttgtatdaitgehliltaagmdthvhyicpqqawdalsngvttlwgggigptdgtngvtstngpwnlemmlrsveglplnfgfqgkgnasapgplveqlragaagfkihedygttpaairsclsiadeydvsvavhtdtlnesgfvedsiaafdgrtvhtyhsegaggghapdllkvvgqpnilpsstnptlpcgvnsvaelfdmimvchnlnpripsdvafaesrvraetivaesvlhdmgaismigsdsqamgrigenflravqtadamkkargqlpedapgndnfrvlrylakvtlnpcitagisehlgsiapgkmadlvlwepaffgakpkmvlkggfvvwanmgdpnaslptpqpmyyrpmfgafgsalaktcttfvsraaydlnvkekyglqrsvepvsqtrvltkhhmvrnglvpkidvdpqtfavkvdgvhatvtppksislnqlyffc
 >AHW62873
 mstidrsryteiygpttgdtvtladtcltvriehdyladaygdesvygggkavrdgmaqdptataasgaldtvitgvivldavsgvvkgdvgirdgrivkigkagnpntqdgvdpelvigpgteviagehriltaggvdthihyitpqqaehglangittffgggtgpaegtlgttctpgasgvqfmlraaegmpvntgflgkgsgslpealaeqirggaaglkihedwgatpatirtamdvcdefdvqlaihtdtlneggffestarafkgrpvhtfhsegaggghapdilrvtgmpnvlpastnptlpytvnsveelldmvmvchhlshdipedvafadsrvraetiaaetvlhdlgiisifssdsqamgrvgeswirafqtahhcreqlgeldedagtgadnnrvlryvakmtvnpaiaqgiggyvgsiepgkladlvlwpvdsfaakprlvlrqgriayaqmgdpnaslatpqpvlyrdqfanygtalqstrvtfmsaaaieagvpdqlgltstvlpvagtrdigkkdmvrndrladiavdpdtyevtvdgvaatiapattlplaqkfflf
