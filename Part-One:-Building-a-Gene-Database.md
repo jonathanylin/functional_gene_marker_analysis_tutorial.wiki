@@ -16,16 +16,14 @@ I am not an expert on these methods. A nice overview of both methods is provided
 NCBI has an ever-increasing number of sequences, and as the database grows, it will affect its speed. There are also many sequences that are not well-characterized, and so it can be difficult to classify microbes from lineages that are poorly represented.
 * **Phylogenetic methods** use robust models of evolution, and thus do not rely on E-value cutoff scores and provide more accurate classifications than homology-based methods.
 
-That is why I am going to use **GraftM** (https://github.com/geronimp/graftM), a recently published tool that allows you to build a custom database of gene sequences, and then use this to classify reads from your dataset. My understanding is that GraftM is essentially uses the same process for classifying 16S sequences, but is adapted to classify protein sequences (e.g. using HMMs) from metagenomes.
+That is why I am going to use **GraftM** (https://github.com/geronimp/graftM), a recently published tool that allows you to build a custom database of gene sequences and then use this database to classify reads.
 
-There seem to be several programs that are pretty similar, including <a href="https://peerj.com/articles/243/">PhyloSift</a> and <a href="https://bmcbiol.biomedcentral.com/articles/10.1186/s12915-015-0195-4">MetAnnotate</a>. I am sticking to GraftM because I would like to compare my methods to a similar paper that I am following. However, these other programs are maybe worth checking out at another point.
+There are several programs that seem pretty similar to GraftM, including <a href="https://peerj.com/articles/243/">PhyloSift</a> and <a href="https://bmcbiol.biomedcentral.com/articles/10.1186/s12915-015-0195-4">MetAnnotate</a>. I am sticking to GraftM here because I would like to compare my methods to a similar paper that I am following that also used it. However, these other programs might also be worth checking out.
 
-Phylosift and metAnnotate.
 ## Some background on the project
 
+The data that I am using for this is a set of ureC gene sequences from the termite gut. UreC encodes the structural subunit of urease, an enzyme that converts urea into ammonia - a highly-usable form of nitrogen (N). Urea is secreted as waste N in the termite gut, and so the bacteria that can potentially recycle this waste product into usable ammonia for re-absorption may be very important for termite nutrition. So, I performed amplicon gene sequencing of the ureC gene in wild and laboratory-reared populations of termites.
 
+## Obtaining reference sequences 
 
-
-
-There are many tools out there that perform similar tasks, including PhyloSift (link), MetAnnotate (link)
 
