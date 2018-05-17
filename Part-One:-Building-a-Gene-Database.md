@@ -174,5 +174,19 @@ for (i in a_num$entrez_ID) {
   a_num$species[which(a_num$entrez_ID == i)] = paste("s__", split[,2], sep = "")
   }
 ```
+The result looks like this:
+```
+KGW76064	k__Bacteria; p__Proteobacteria; c__Betaproteobacteria; o__Burkholderiales; f__Burkholderiaceae; g__Burkholderia; s__pseudomallei group
+CPF11816	k__Bacteria; p__Proteobacteria; c__Betaproteobacteria; o__Burkholderiales; f__Burkholderiaceae; g__Burkholderia; s__pseudomallei group
+CPF07994	k__Bacteria; p__Proteobacteria; c__Betaproteobacteria; o__Burkholderiales; f__Burkholderiaceae; g__Burkholderia; s__pseudomallei group
+KTC02872	k__Bacteria; p__Proteobacteria; c__Gammaproteobacteria; o__Pseudomonadales; f__Pseudomonadaceae; g__Pseudomonas; s__Pseudomonas syringae group
+SDO74913	k__Bacteria; p__Proteobacteria; c__Betaproteobacteria; o__Burkholderiales; f__Burkholderiaceae; g__Ralstonia; s__Ralstonia sp. 25mfcol4.1
+AMW86138	k__Bacteria; p__Proteobacteria; c__Gammaproteobacteria; o__Pseudomonadales; f__Pseudomonadaceae; g__Pseudomonas; s__Pseudomonas yamanorum
+BAK76849	k__Bacteria; p__Proteobacteria; c__Betaproteobacteria; o__Neisseriales; f__Chromobacteriaceae; g__Pseudogulbenkiania; s__Pseudogulbenkiania sp. NH8B
+KGV89251	k__Bacteria; p__Proteobacteria; c__Betaproteobacteria; o__Burkholderiales; f__Burkholderiaceae; g__Burkholderia; s__pseudomallei group
+KPY33978	k__Bacteria; p__Proteobacteria; c__Gammaproteobacteria; o__Pseudomonadales; f__Pseudomonadaceae; g__Pseudomonas; s__Pseudomonas syringae group
+```
+Voila! It looks great! One thing to note is that this step also takes some time. While the classification() command works a bit faster, it still took ~ 1.5 hours to iterate through 25,000 sequences. The loop that I wrote above could also be improved to be more efficient. For example, because there is a lot of redundancy in the dataset (identical taxon ID's), every time the script extracts a taxa string, it will paste it to every line in the data frame with the same taxon ID. So an immediate area for improvement could be to add an if statement to the loop that will stop the process once all taxa ranks have been filled (rather than to continue iterating through every single line). This will probably speed up the process considerably.
 
-
+## Database creation
+Now that we have our two files formatted correctly, we can now move on and create our gene database using graftM. Lets go to Part Two.
