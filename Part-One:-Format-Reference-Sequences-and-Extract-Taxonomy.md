@@ -103,7 +103,7 @@ ODT21216
 ```
 
 
-Now that I have just the accession numbers for each sequence, I need to extract, format, and taxonomic information for each sequence. There are many ways to do this, but I am going to do all of the next steps using R in Rstudio. The biggest reason for this is because I want to take advantage of a neat R package called **Taxize** (https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3901538/) to extract and add taxonomic information. I am also the more comfortable with using R right now, and I like that you can easily view data frames in Rstudio.
+Now that I have just the accession numbers for each sequence, I need to extract, format, and taxonomic information for each sequence. There are many ways to do this, but I am going to do all of the next steps using R in Rstudio. The biggest reason for this is because I want to take advantage of a neat R package called **Taxize** (https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3901538/) to extract and add taxonomic information.
 
 I am going to open Rstudio and do the following. _Be sure to install taxize from the CRAN repository first_:
 
